@@ -24,6 +24,7 @@ import { MusicProvider } from "@/components/os/MusicContext";
 import { RoomIntro } from "@/components/os/RoomIntro";
 import { OSWindow } from "@/components/os/OSWindow";
 import { MacMenuBar } from "@/components/os/Taskbar";
+import { MobileOS } from "@/components/os/MobileOS";
 import { TapePlayer } from "@/components/os/TapePlayer";
 import { CommandPalette } from "@/components/os/CommandPalette";
 import { OverviewApp } from "@/components/apps/OverviewApp";
@@ -138,6 +139,15 @@ function WorkspaceContent() {
   const [cmdOpen, setCmdOpen] = useState(false);
   const [playerOpen, setPlayerOpen] = useState(false);
   const [guideOpen, setGuideOpen] = useState(true);
+  const [isMobile, setIsMobile] = useState(false);
+  const [mobileApp, setMobileApp] = useState<WindowId | null>(null);
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 768);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
 
   const canvasRef = useRef<HTMLDivElement>(null);
 
@@ -248,6 +258,29 @@ function WorkspaceContent() {
         onEnterLaptop={() => setHasEntered(true)}
         onToggleLang={() => setLang((l) => (l === "id" ? "en" : "id"))}
       />
+    );
+  }
+
+  if (isMobile) {
+    return (
+      <>
+        <MobileOS
+          lang={lang}
+          theme={theme}
+          activeApp={mobileApp}
+          onSelectApp={setMobileApp}
+          onToggleLang={() => setLang((l) => (l === "id" ? "en" : "id"))}
+          onToggleTheme={() => setTheme((t) => (t === "light" ? "dark" : "light"))}
+          onOpenPlayer={() => setPlayerOpen(true)}
+          onExitToRoom={() => setHasEntered(false)}
+          renderApp={renderApp}
+        />
+        <TapePlayer
+          isOpen={playerOpen}
+          lang={lang}
+          onClose={() => setPlayerOpen(false)}
+        />
+      </>
     );
   }
 

@@ -190,6 +190,70 @@ function createMacOSScreenTexture(lang: Language): THREE.CanvasTexture {
   return tex;
 }
 
+function createPhoneLockScreenTexture(lang: Language): THREE.CanvasTexture {
+  const canvas = document.createElement("canvas");
+  canvas.width = 600;
+  canvas.height = 1100;
+  const ctx = canvas.getContext("2d")!;
+
+  const grad = ctx.createLinearGradient(0, 0, 0, 1100);
+  grad.addColorStop(0, "#1D1B38");
+  grad.addColorStop(0.55, "#2C2B54");
+  grad.addColorStop(1, "#12131A");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 600, 1100);
+
+  // Dynamic Island
+  ctx.fillStyle = "#08090C";
+  ctx.beginPath();
+  ctx.roundRect(215, 24, 170, 38, 19);
+  ctx.fill();
+
+  const now = new Date();
+  const timeStr = now.toLocaleTimeString("id-ID", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = "bold 118px Georgia, serif";
+  ctx.textAlign = "center";
+  ctx.fillText(timeStr, 300, 225);
+
+  ctx.fillStyle = "#C7D2FE";
+  ctx.font = "500 26px sans-serif";
+  ctx.fillText("ZiyadOS Mobile · ITS", 300, 275);
+
+  // Center ZR Badge
+  ctx.fillStyle = "#2447E5";
+  ctx.beginPath();
+  ctx.arc(300, 495, 68, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = "italic bold 54px Georgia, serif";
+  ctx.fillText("ZR", 300, 514);
+
+  ctx.font = "600 44px Georgia, serif";
+  ctx.fillText("Ziyad Raziq", 300, 635);
+
+  ctx.fillStyle = "#A5B4FC";
+  ctx.font = "500 22px sans-serif";
+  ctx.fillText("RPL ITS · HMTC · Flexoo", 300, 678);
+
+  // Unlock CTA Pill
+  ctx.fillStyle = "#2447E5";
+  ctx.beginPath();
+  ctx.roundRect(115, 860, 370, 74, 37);
+  ctx.fill();
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = "bold 24px monospace";
+  ctx.fillText(lang === "id" ? "KETUK HP MASUK ↑" : "TAP PHONE UNLOCK ↑", 300, 906);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 export function Desk3DScene({
   lang,
   isZooming,
@@ -462,79 +526,137 @@ export function Desk3DScene({
       tag: "laptop" | "tape" | "lamp" | "mug" | "mouse" | "headphones";
     }[] = [];
 
-    // ================= 1. MACBOOK PRO SILVER UNIBODY LAPTOP =================
-    const laptopGroup = new THREE.Group();
-    laptopGroup.position.set(-0.05, 0.02, 0.18);
+    const isPhoneViewport = width < 768;
 
-    const aluminumMat = new THREE.MeshStandardMaterial({
-      color: "#CFD3D8",
-      roughness: 0.28,
-      metalness: 0.82,
-    });
+    // ================= 1. CENTER HERO DEVICE: 3D SMARTPHONE (Mobile) OR MACBOOK (Desktop) =================
+    let mainScreenMesh: THREE.Mesh;
 
-    const baseMesh = new THREE.Mesh(new THREE.BoxGeometry(1.74, 0.04, 1.16), aluminumMat);
-    baseMesh.position.y = 0.02;
-    baseMesh.castShadow = true;
-    baseMesh.receiveShadow = true;
-    laptopGroup.add(baseMesh);
+    if (isPhoneViewport) {
+      // 3D Smartphone on Sleek Desk Stand
+      const phoneStandGroup = new THREE.Group();
+      phoneStandGroup.position.set(0, 0.02, 0.2);
 
-    const kbWell = new THREE.Mesh(
-      new THREE.BoxGeometry(1.42, 0.006, 0.54),
-      new THREE.MeshStandardMaterial({ color: "#141518", roughness: 0.7 })
-    );
-    kbWell.position.set(0, 0.042, -0.14);
-    laptopGroup.add(kbWell);
+      const standMat = new THREE.MeshStandardMaterial({
+        color: "#CFD3D8",
+        roughness: 0.3,
+        metalness: 0.8,
+      });
 
-    const keyMat = new THREE.MeshStandardMaterial({ color: "#18191D", roughness: 0.45 });
-    for (let row = 0; row < 5; row++) {
-      for (let col = 0; col < 13; col++) {
-        const key = new THREE.Mesh(new THREE.BoxGeometry(0.088, 0.012, 0.084), keyMat);
-        key.position.set(-0.59 + col * 0.098, 0.048, -0.34 + row * 0.098);
-        laptopGroup.add(key);
+      const standBase = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.035, 0.56), standMat);
+      standBase.position.y = 0.0175;
+      standBase.castShadow = true;
+      standBase.receiveShadow = true;
+      phoneStandGroup.add(standBase);
+
+      const standNeck = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.45, 0.05), standMat);
+      standNeck.position.set(0, 0.24, -0.14);
+      standNeck.rotation.x = 0.24;
+      standNeck.castShadow = true;
+      phoneStandGroup.add(standNeck);
+
+      // 3D Phone Body
+      const phoneGroup = new THREE.Group();
+      phoneGroup.position.set(0, 0.62, 0.02);
+      phoneGroup.rotation.x = -0.18;
+
+      const phoneChassis = new THREE.Mesh(
+        new THREE.BoxGeometry(0.66, 1.24, 0.045),
+        new THREE.MeshStandardMaterial({ color: "#1F2126", roughness: 0.25, metalness: 0.75 })
+      );
+      phoneChassis.castShadow = true;
+      phoneGroup.add(phoneChassis);
+
+      const phoneTex = createPhoneLockScreenTexture(lang);
+      mainScreenMesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.6, 1.16),
+        new THREE.MeshStandardMaterial({
+          map: phoneTex,
+          emissiveMap: phoneTex,
+          emissive: new THREE.Color("#FFFFFF"),
+          emissiveIntensity: 0.78,
+          roughness: 0.2,
+        })
+      );
+      mainScreenMesh.position.z = 0.024;
+      phoneGroup.add(mainScreenMesh);
+
+      phoneStandGroup.add(phoneGroup);
+      scene.add(phoneStandGroup);
+      interactiveMeshes.push({ mesh: phoneStandGroup, tag: "laptop" });
+    } else {
+      // MACBOOK PRO SILVER UNIBODY LAPTOP (Desktop)
+      const laptopGroup = new THREE.Group();
+      laptopGroup.position.set(-0.05, 0.02, 0.18);
+
+      const aluminumMat = new THREE.MeshStandardMaterial({
+        color: "#CFD3D8",
+        roughness: 0.28,
+        metalness: 0.82,
+      });
+
+      const baseMesh = new THREE.Mesh(new THREE.BoxGeometry(1.74, 0.04, 1.16), aluminumMat);
+      baseMesh.position.y = 0.02;
+      baseMesh.castShadow = true;
+      baseMesh.receiveShadow = true;
+      laptopGroup.add(baseMesh);
+
+      const kbWell = new THREE.Mesh(
+        new THREE.BoxGeometry(1.42, 0.006, 0.54),
+        new THREE.MeshStandardMaterial({ color: "#141518", roughness: 0.7 })
+      );
+      kbWell.position.set(0, 0.042, -0.14);
+      laptopGroup.add(kbWell);
+
+      const keyMat = new THREE.MeshStandardMaterial({ color: "#18191D", roughness: 0.45 });
+      for (let row = 0; row < 5; row++) {
+        for (let col = 0; col < 13; col++) {
+          const key = new THREE.Mesh(new THREE.BoxGeometry(0.088, 0.012, 0.084), keyMat);
+          key.position.set(-0.59 + col * 0.098, 0.048, -0.34 + row * 0.098);
+          laptopGroup.add(key);
+        }
       }
+
+      const trackpad = new THREE.Mesh(
+        new THREE.BoxGeometry(0.58, 0.004, 0.35),
+        new THREE.MeshStandardMaterial({ color: "#B8BCC2", roughness: 0.3, metalness: 0.65 })
+      );
+      trackpad.position.set(0, 0.042, 0.32);
+      laptopGroup.add(trackpad);
+
+      const lidPivot = new THREE.Group();
+      lidPivot.position.set(0, 0.04, -0.56);
+      lidPivot.rotation.x = -0.22;
+
+      const lidBack = new THREE.Mesh(new THREE.BoxGeometry(1.74, 1.1, 0.028), aluminumMat);
+      lidBack.position.set(0, 0.55, -0.014);
+      lidBack.castShadow = true;
+      lidPivot.add(lidBack);
+
+      const bezel = new THREE.Mesh(
+        new THREE.BoxGeometry(1.7, 1.06, 0.008),
+        new THREE.MeshStandardMaterial({ color: "#0F1012", roughness: 0.3 })
+      );
+      bezel.position.set(0, 0.55, 0.002);
+      lidPivot.add(bezel);
+
+      const screenTex = createMacOSScreenTexture(lang);
+      mainScreenMesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.62, 0.99),
+        new THREE.MeshStandardMaterial({
+          map: screenTex,
+          emissiveMap: screenTex,
+          emissive: new THREE.Color("#FFFFFF"),
+          emissiveIntensity: 0.72,
+          roughness: 0.2,
+        })
+      );
+      mainScreenMesh.position.set(0, 0.55, 0.008);
+      lidPivot.add(mainScreenMesh);
+
+      laptopGroup.add(lidPivot);
+      scene.add(laptopGroup);
+      interactiveMeshes.push({ mesh: laptopGroup, tag: "laptop" });
     }
-
-    const trackpad = new THREE.Mesh(
-      new THREE.BoxGeometry(0.58, 0.004, 0.35),
-      new THREE.MeshStandardMaterial({ color: "#B8BCC2", roughness: 0.3, metalness: 0.65 })
-    );
-    trackpad.position.set(0, 0.042, 0.32);
-    laptopGroup.add(trackpad);
-
-    // Lid + Crisp MacBook Screen
-    const lidPivot = new THREE.Group();
-    lidPivot.position.set(0, 0.04, -0.56);
-    lidPivot.rotation.x = -0.22;
-
-    const lidBack = new THREE.Mesh(new THREE.BoxGeometry(1.74, 1.1, 0.028), aluminumMat);
-    lidBack.position.set(0, 0.55, -0.014);
-    lidBack.castShadow = true;
-    lidPivot.add(lidBack);
-
-    const bezel = new THREE.Mesh(
-      new THREE.BoxGeometry(1.7, 1.06, 0.008),
-      new THREE.MeshStandardMaterial({ color: "#0F1012", roughness: 0.3 })
-    );
-    bezel.position.set(0, 0.55, 0.002);
-    lidPivot.add(bezel);
-
-    const screenTex = createMacOSScreenTexture(lang);
-    const screenMesh = new THREE.Mesh(
-      new THREE.PlaneGeometry(1.62, 0.99),
-      new THREE.MeshStandardMaterial({
-        map: screenTex,
-        emissiveMap: screenTex,
-        emissive: new THREE.Color("#FFFFFF"),
-        emissiveIntensity: 0.72,
-        roughness: 0.2,
-      })
-    );
-    screenMesh.position.set(0, 0.55, 0.008);
-    lidPivot.add(screenMesh);
-
-    laptopGroup.add(lidPivot);
-    scene.add(laptopGroup);
-    interactiveMeshes.push({ mesh: laptopGroup, tag: "laptop" });
 
     // ================= 2. 3D ERGONOMIC MOUSE NEXT TO LAPTOP =================
     const mouseGroup = new THREE.Group();
@@ -862,8 +984,8 @@ export function Desk3DScene({
         shootingStar2.visible = false;
       }
 
-      // Subtle breathing screen glow on MacBook
-      const screenMat = screenMesh.material as THREE.MeshStandardMaterial;
+      // Subtle breathing screen glow on main device
+      const screenMat = mainScreenMesh.material as THREE.MeshStandardMaterial;
       screenMat.emissiveIntensity = 0.72 + Math.sin(elapsed * 2.2) * 0.08;
 
       // Animate coffee steam rising
