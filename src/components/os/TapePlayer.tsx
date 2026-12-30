@@ -51,7 +51,7 @@ export function TapePlayer({ isOpen, lang, onClose }: TapePlayerProps) {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 14, scale: 0.96 }}
           transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed bottom-16 right-4 sm:right-6 z-50 w-[335px] rounded-xl bg-[#1E1A16]/95 border border-[#463B30] text-[#F3EFE6] shadow-[0_24px_60px_rgba(0,0,0,0.75)] p-4 backdrop-blur-md"
+          className="fixed bottom-20 sm:bottom-16 right-3 sm:right-6 z-50 w-[min(335px,calc(100vw-24px))] rounded-xl bg-[#1E1A16]/95 border border-[#463B30] text-[#F3EFE6] shadow-[0_24px_60px_rgba(0,0,0,0.75)] p-4 backdrop-blur-md"
         >
           {/* Header */}
           <div className="flex items-center justify-between border-b border-[#3A3026] pb-2.5">

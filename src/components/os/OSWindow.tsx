@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Maximize2, Minus, X } from "lucide-react";
 import { Language } from "@/types/portfolio";
@@ -32,14 +32,24 @@ export function OSWindow({
   children,
 }: OSWindowProps) {
   const windowRef = useRef<HTMLDivElement>(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 768);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
 
   if (!runtime.isOpen || runtime.isMinimized) return null;
+
+  const fullScreenMobileOrMax = isMobile || runtime.isMaximized;
 
   return (
     <motion.section
       ref={windowRef}
       aria-label={config.title[lang]}
-      drag={!runtime.isMaximized}
+      drag={!fullScreenMobileOrMax}
       dragConstraints={dragConstraintsRef}
       dragElastic={0.04}
       dragMomentum={false}
@@ -50,12 +60,12 @@ export function OSWindow({
       transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
       style={{
         zIndex: runtime.zIndex,
-        ...(runtime.isMaximized
+        ...(fullScreenMobileOrMax
           ? {
               top: 8,
               left: 8,
               right: 8,
-              bottom: 76,
+              bottom: 84,
               width: "auto",
               height: "auto",
             }
@@ -67,7 +77,7 @@ export function OSWindow({
             }),
       }}
       className={`
-        fixed md:absolute flex flex-col rounded-xl overflow-hidden
+        absolute flex flex-col rounded-xl overflow-hidden
         bg-[var(--surface)] text-[var(--text-primary)]
         border transition-colors duration-150
         ${

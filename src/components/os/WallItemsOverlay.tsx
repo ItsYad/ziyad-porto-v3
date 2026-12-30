@@ -28,7 +28,7 @@ const WALL_ITEMS: WallSticker[] = [
       id: "Kepala Biro Research & Development EDD HMTC ITS (2025–2026). Terpilih sebagai Best Kabiro dengan capaian kinerja 96,25%.",
       en: "Head of R&D Bureau, EDD HMTC ITS (2025–2026). Awarded Best Kabiro with a 96.25% performance score.",
     },
-    styleClass: "left-3 sm:left-8 top-14 -rotate-6 w-32 sm:w-36",
+    styleClass: "left-3 sm:left-8 top-14 -rotate-6 w-28 sm:w-36",
     type: "poster",
   },
   {
@@ -43,7 +43,7 @@ const WALL_ITEMS: WallSticker[] = [
       en: "Founded in high school (2019) and featured by BEM FTEIC ITS Business Appreciation & HMTC Bulletin.",
     },
     image: "/images/documentation/lapola-fteic-1.jpg",
-    styleClass: "left-6 sm:left-44 top-24 rotate-6 w-20 sm:w-24",
+    styleClass: "hidden sm:block sm:left-44 top-24 rotate-6 w-24",
     type: "polaroid",
   },
   {
@@ -72,7 +72,7 @@ const WALL_ITEMS: WallSticker[] = [
       id: "Mahasiswa S1 Rekayasa Perangkat Lunak FTEIC ITS Surabaya, fokus pada Clean Architecture, Backend Go/Python, dan Full-Stack Web.",
       en: "Undergraduate Software Engineering student at FTEIC ITS Surabaya, focusing on Clean Architecture, Go/Python backends, and Full-Stack Web.",
     },
-    styleClass: "right-3 sm:right-8 top-14 rotate-3 w-32 sm:w-36",
+    styleClass: "right-3 sm:right-8 top-14 rotate-3 w-28 sm:w-36",
     type: "badge",
   },
   {
@@ -87,7 +87,7 @@ const WALL_ITEMS: WallSticker[] = [
       en: "With EDD HMTC ITS board and organizing TCatalyst 2026 as Project Officer & Business Speaker.",
     },
     image: "/images/documentation/edd-hmtc-2.webp",
-    styleClass: "right-6 sm:right-48 top-24 -rotate-6 w-20 sm:w-24",
+    styleClass: "hidden sm:block sm:right-48 top-24 -rotate-6 w-24",
     type: "polaroid",
   },
   {

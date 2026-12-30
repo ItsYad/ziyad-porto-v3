@@ -218,8 +218,16 @@ export function Desk3DScene({
     const scene = new THREE.Scene();
     scene.background = new THREE.Color("#070913");
 
-    const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 60);
-    const baseCamPos = new THREE.Vector3(0, 2.25, 5.05);
+    const camera = new THREE.PerspectiveCamera(width < height ? 48 : 40, width / height, 0.1, 60);
+    const getResponsiveCamPos = (w: number, h: number) => {
+      const aspect = w / h;
+      if (aspect < 1) {
+        const pullBack = (1 - aspect) * 5.2;
+        return new THREE.Vector3(0, 2.35 + (1 - aspect) * 0.55, 5.05 + pullBack);
+      }
+      return new THREE.Vector3(0, 2.25, 5.05);
+    };
+    let baseCamPos = getResponsiveCamPos(width, height);
     const baseLookAt = new THREE.Vector3(0, 0.72, -0.2);
     camera.position.copy(baseCamPos);
     camera.lookAt(baseLookAt);
@@ -820,8 +828,10 @@ export function Desk3DScene({
       if (!container) return;
       const w = container.clientWidth;
       const h = container.clientHeight;
+      camera.fov = w < h ? 48 : 40;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+      baseCamPos = getResponsiveCamPos(w, h);
       renderer.setSize(w, h);
     };
     window.addEventListener("resize", onResize);

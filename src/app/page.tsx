@@ -258,7 +258,7 @@ function WorkspaceContent() {
       initial={{ opacity: 0, scale: 0.96 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-      className="h-screen w-screen bg-[#151412] md:p-3 flex flex-col overflow-hidden"
+      className="h-[100dvh] w-screen bg-[#151412] md:p-3 flex flex-col overflow-hidden"
     >
       {/* MacBook Aluminum Screen Bezel Frame */}
       <div className="relative flex-1 flex flex-col overflow-hidden md:rounded-xl md:border md:border-[#3A3C40] bg-[var(--bg)] text-[var(--text-primary)] laptop-cursor shadow-[0_25px_70px_rgba(0,0,0,0.7)]">
@@ -331,7 +331,7 @@ function WorkspaceContent() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: 24 }}
                 transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                className="fixed top-14 right-5 z-30 w-72 rounded-xl bg-[var(--surface)]/95 backdrop-blur-md border border-[var(--border)] shadow-lg p-3.5 text-xs"
+                className="fixed top-10 sm:top-14 right-3 sm:right-5 z-30 w-[min(288px,calc(100vw-24px))] rounded-xl bg-[var(--surface)]/95 backdrop-blur-md border border-[var(--border)] shadow-lg p-3.5 text-xs"
               >
                 <div className="flex items-center justify-between mb-1.5">
                   <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[var(--accent)] font-semibold">

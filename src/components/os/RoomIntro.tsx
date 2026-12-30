@@ -38,7 +38,7 @@ export function RoomIntro({
       initial={{ opacity: 0 }}
       animate={{ opacity: isZooming ? 0 : 1 }}
       transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-      className="relative h-screen w-screen overflow-hidden bg-[#14110E] text-[#F3EFE6] select-none"
+      className="relative h-[100dvh] w-screen overflow-hidden bg-[#14110E] text-[#F3EFE6] select-none"
     >
       {/* Top Minimal Bar */}
       <div className="fixed top-0 inset-x-0 z-30 flex items-center justify-between px-5 sm:px-8 py-4 pointer-events-none">
