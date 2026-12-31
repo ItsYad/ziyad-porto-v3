@@ -101,6 +101,21 @@ export function ContactApp({ lang }: ContactAppProps) {
         </a>
 
         <a
+          href={profileData.linkedinUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="py-3.5 flex items-center justify-between hover:text-[var(--accent)] transition-colors"
+        >
+          <div>
+            <span className="font-mono text-[11px] text-[var(--text-secondary)] block">
+              LINKEDIN
+            </span>
+            <span className="text-sm font-medium">Ziyad Raziq Lahitidra Afey</span>
+          </div>
+          <ExternalLink className="w-4 h-4 text-[var(--text-secondary)]" />
+        </a>
+
+        <a
           href={profileData.phoneHref}
           className="py-3.5 flex items-center justify-between hover:text-[var(--accent)] transition-colors"
         >
