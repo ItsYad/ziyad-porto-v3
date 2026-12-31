@@ -523,7 +523,7 @@ export function Desk3DScene({
 
     const interactiveMeshes: {
       mesh: THREE.Object3D;
-      tag: "laptop" | "tape" | "lamp" | "mug" | "mouse" | "headphones";
+      tag: "laptop" | "tape" | "lamp" | "mug" | "mouse" | "headphones" | "hidden_v4";
     }[] = [];
 
     const isPhoneViewport = width < 768;
@@ -871,6 +871,21 @@ export function Desk3DScene({
     scene.add(tapeGroup);
     interactiveMeshes.push({ mesh: tapeGroup, tag: "tape" });
 
+    // Super-hidden 3D gem tucked behind the study lamp -> portal to v4
+    const hiddenGemMesh = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.055, 0),
+      new THREE.MeshStandardMaterial({
+        color: "#2447E5",
+        emissive: "#162A80",
+        emissiveIntensity: 0.45,
+        roughness: 0.25,
+        metalness: 0.7,
+      })
+    );
+    hiddenGemMesh.position.set(-2.35, 0.06, -0.55);
+    scene.add(hiddenGemMesh);
+    interactiveMeshes.push({ mesh: hiddenGemMesh, tag: "hidden_v4" });
+
     // Raycasting and animation loop
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
@@ -925,6 +940,10 @@ export function Desk3DScene({
           id: "Headphone Kabel: Klik untuk putar/jeda musik",
           en: "Wired Headphones: Click to play/pause music",
         },
+        hidden_v4: {
+          id: "Hidden Gem: Portal ke Porto v4",
+          en: "Hidden Gem: Portal to Porto v4",
+        },
       };
 
       callbacksRef.current.onHoverObject(hit ? labels[hit][lang] : null);
@@ -940,6 +959,8 @@ export function Desk3DScene({
         lampOn = !lampOn;
         lampSpot.intensity = lampOn ? 20 : 3;
         bulb.visible = lampOn;
+      } else if (hit === "hidden_v4") {
+        window.open("https://itsyad.github.io/ziyad-porto-v4/", "_blank", "noopener,noreferrer");
       }
     };
 
