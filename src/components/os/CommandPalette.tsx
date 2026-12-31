@@ -35,7 +35,7 @@ export function CommandPalette({
   const actions = [
     ...WORKSPACE_WINDOWS.map((w) => ({
       id: `win-${w.id}`,
-      label: `${w.fileName} — ${w.title[lang]}`,
+      label: `${w.fileName}: ${w.title[lang]}`,
       group: lang === "id" ? "Jendela" : "Windows",
       run: () => {
         onOpenWindow(w.id);

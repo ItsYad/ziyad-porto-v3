@@ -134,7 +134,7 @@ export function OSWindow({
             {config.fileName}
           </span>
           <span className="hidden sm:inline text-xs text-[var(--text-secondary)]">
-            {" "}— {config.title[lang]}
+            {" "}({config.title[lang]})
           </span>
         </div>
 

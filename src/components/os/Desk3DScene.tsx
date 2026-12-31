@@ -308,7 +308,7 @@ export function Desk3DScene({
     renderer.toneMappingExposure = 1.15;
     container.appendChild(renderer.domElement);
 
-    // ================= STARRY NIGHT SKY OUTSIDE WINDOW =================
+    // Starry night sky outside window
     const starCount = 1600;
     const starGeo = new THREE.BufferGeometry();
     const starPositions = new Float32Array(starCount * 3);
@@ -354,7 +354,7 @@ export function Desk3DScene({
     shootingStar2.rotation.z = -0.28;
     scene.add(shootingStar2);
 
-    // ================= BEDROOM WALL + WINDOW FRAME + CURTAINS (z = -1.95) =================
+    // Bedroom wall, window frame, and curtains
     const wallMat = new THREE.MeshStandardMaterial({ color: "#1A1613", roughness: 0.92 });
     const wallZ = -1.95;
 
@@ -528,7 +528,7 @@ export function Desk3DScene({
 
     const isPhoneViewport = width < 768;
 
-    // ================= 1. CENTER HERO DEVICE: 3D SMARTPHONE (Mobile) OR MACBOOK (Desktop) =================
+    // Center hero device: 3D smartphone on mobile, MacBook on desktop
     let mainScreenMesh: THREE.Mesh;
 
     if (isPhoneViewport) {
@@ -658,7 +658,7 @@ export function Desk3DScene({
       interactiveMeshes.push({ mesh: laptopGroup, tag: "laptop" });
     }
 
-    // ================= 2. 3D ERGONOMIC MOUSE NEXT TO LAPTOP =================
+    // Ergonomic mouse next to laptop
     const mouseGroup = new THREE.Group();
     mouseGroup.position.set(1.18, 0.02, 0.35);
 
@@ -682,7 +682,7 @@ export function Desk3DScene({
     scene.add(mouseGroup);
     interactiveMeshes.push({ mesh: mouseGroup, tag: "mouse" });
 
-    // ================= 3. 3D WIRED HEADPHONES PLUGGED INTO LAPTOP =================
+    // Wired headphones plugged into laptop
     const headphonesGroup = new THREE.Group();
     headphonesGroup.position.set(-1.18, 0.02, -0.28);
     headphonesGroup.rotation.y = 0.42;
@@ -728,7 +728,7 @@ export function Desk3DScene({
     );
     scene.add(cableMesh);
 
-    // ================= 4. STUDY LAMP ON LEFT-FRONT (Unobstructed by wall photos) =================
+    // Study lamp on left-front
     const lampGroup = new THREE.Group();
     lampGroup.position.set(-2.28, 0, 0.28);
 
@@ -780,7 +780,7 @@ export function Desk3DScene({
     scene.add(lampGroup);
     interactiveMeshes.push({ mesh: lampGroup, tag: "lamp" });
 
-    // ================= 5. STARLING COFFEE MUG FACING USER (+Z) =================
+    // Starling coffee mug facing user
     const mugGroup = new THREE.Group();
     mugGroup.position.set(-1.38, 0, 0.58);
 
@@ -835,7 +835,7 @@ export function Desk3DScene({
       steamSpheres.push(s);
     }
 
-    // ================= 6. WALKMAN + INDONESIAN CASSETTE TAPES =================
+    // Walkman and Indonesian cassette tapes
     const tapeGroup = new THREE.Group();
     tapeGroup.position.set(1.68, 0, 0.45);
     tapeGroup.rotation.y = -0.25;
@@ -871,7 +871,7 @@ export function Desk3DScene({
     scene.add(tapeGroup);
     interactiveMeshes.push({ mesh: tapeGroup, tag: "tape" });
 
-    // ================= RAYCASTING & ANIMATION LOOP =================
+    // Raycasting and animation loop
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
     let targetTiltX = 0;
@@ -902,28 +902,28 @@ export function Desk3DScene({
 
       const labels: Record<string, { id: string; en: string }> = {
         laptop: {
-          id: "MacBook Ziyad — Klik untuk masuk ke ZiyadOS",
-          en: "Ziyad's MacBook — Click to unlock ZiyadOS",
+          id: "MacBook Ziyad: Klik untuk masuk ke ZiyadOS",
+          en: "Ziyad's MacBook: Click to unlock ZiyadOS",
         },
         tape: {
-          id: "Walkman & Kaset Pita Indonesia — Klik untuk putar lagu",
-          en: "Walkman & Indonesian Tapes — Click to play music",
+          id: "Walkman & Kaset Pita Indonesia: Klik untuk putar lagu",
+          en: "Walkman & Indonesian Tapes: Click to play music",
         },
         lamp: {
-          id: "Lampu Belajar — Klik untuk ubah pencahayaan",
-          en: "Study Lamp — Click to toggle light",
+          id: "Lampu Belajar: Klik untuk ubah pencahayaan",
+          en: "Study Lamp: Click to toggle light",
         },
         mug: {
-          id: "Cangkir Kopi STARLING — Usaha kopi keliling HMTC",
-          en: "STARLING Coffee Mug — HMTC mobile coffee venture",
+          id: "Cangkir Kopi STARLING: Usaha kopi keliling HMTC",
+          en: "STARLING Coffee Mug: HMTC mobile coffee venture",
         },
         mouse: {
-          id: "Mouse Nirkabel — Terhubung ke MacBook",
-          en: "Wireless Mouse — Connected to MacBook",
+          id: "Mouse Nirkabel: Terhubung ke MacBook",
+          en: "Wireless Mouse: Connected to MacBook",
         },
         headphones: {
-          id: "Headphone Kabel — Klik untuk putar/jeda musik",
-          en: "Wired Headphones — Click to play/pause music",
+          id: "Headphone Kabel: Klik untuk putar/jeda musik",
+          en: "Wired Headphones: Click to play/pause music",
         },
       };
 

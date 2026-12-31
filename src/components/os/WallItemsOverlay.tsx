@@ -35,8 +35,8 @@ const WALL_ITEMS: WallSticker[] = [
     id: "lapola-polaroid",
     label: "lapola.id",
     title: {
-      id: "Lapola.id — Usaha Polaroid Sejak 2019",
-      en: "Lapola.id — Polaroid Venture Since 2019",
+      id: "Lapola.id: Usaha Polaroid Sejak 2019",
+      en: "Lapola.id: Polaroid Venture Since 2019",
     },
     detail: {
       id: "Dirintis sejak kelas 10 SMA di Batam dan diliput oleh Apresiasi Bisnis BEM FTEIC ITS serta Buletin HMTC.",
@@ -94,8 +94,8 @@ const WALL_ITEMS: WallSticker[] = [
     id: "seamo-sticker",
     label: "SEAMO GOLD",
     title: {
-      id: "Gold Medal — SEAMO 2019 (Top 8%)",
-      en: "Gold Medal — SEAMO 2019 (Top 8%)",
+      id: "Gold Medal: SEAMO 2019 (Top 8%)",
+      en: "Gold Medal: SEAMO 2019 (Top 8%)",
     },
     detail: {
       id: "Meraih Medali Emas pada Southeast Asian Mathematical Olympiad Paper D (Top 8% regional).",
