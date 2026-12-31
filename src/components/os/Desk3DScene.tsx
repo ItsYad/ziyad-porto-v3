@@ -871,20 +871,26 @@ export function Desk3DScene({
     scene.add(tapeGroup);
     interactiveMeshes.push({ mesh: tapeGroup, tag: "tape" });
 
-    // Super-hidden 3D gem tucked behind the study lamp -> portal to v4
+    // Super-hidden 3D gem near the study lamp (large touch hitbox for mobile & desktop) -> portal to v4
+    const hiddenGemGroup = new THREE.Group();
     const hiddenGemMesh = new THREE.Mesh(
-      new THREE.OctahedronGeometry(0.055, 0),
+      new THREE.OctahedronGeometry(0.11, 0),
       new THREE.MeshStandardMaterial({
         color: "#2447E5",
-        emissive: "#162A80",
-        emissiveIntensity: 0.45,
-        roughness: 0.25,
-        metalness: 0.7,
+        emissive: "#1E3AB8",
+        emissiveIntensity: 0.65,
+        roughness: 0.22,
+        metalness: 0.72,
       })
     );
-    hiddenGemMesh.position.set(-2.35, 0.06, -0.55);
-    scene.add(hiddenGemMesh);
-    interactiveMeshes.push({ mesh: hiddenGemMesh, tag: "hidden_v4" });
+    const hiddenGemHitbox = new THREE.Mesh(
+      new THREE.SphereGeometry(0.24, 12, 12),
+      new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
+    );
+    hiddenGemGroup.add(hiddenGemMesh, hiddenGemHitbox);
+    hiddenGemGroup.position.set(isPhoneViewport ? -1.45 : -2.25, 0.14, -0.18);
+    scene.add(hiddenGemGroup);
+    interactiveMeshes.push({ mesh: hiddenGemGroup, tag: "hidden_v4" });
 
     // Raycasting and animation loop
     const raycaster = new THREE.Raycaster();
